@@ -1,0 +1,543 @@
+{
+  "info": {
+    "name": "Mini CRM API",
+    "_postman_id": "crm-api-collection",
+    "description": "Complete API collection for Mini CRM Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "organization_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('access_token', jsonData.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@acme.com\",\n  \"password\": \"SecurePass123\",\n  \"name\": \"John Admin\",\n  \"organization_name\": \"ACME Corp\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('access_token', jsonData.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@acme.com\",\n  \"password\": \"SecurePass123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "Get My Organizations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/me/organizations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "me", "organizations"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contacts",
+      "item": [
+        {
+          "name": "Create Contact",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Smith\",\n  \"email\": \"jane@example.com\",\n  \"phone\": \"+1234567890\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/contacts/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "contacts", ""]
+            }
+          }
+        },
+        {
+          "name": "List Contacts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/contacts/?page=1&page_size=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "contacts", ""],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "page_size", "value": "20"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Contact",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/contacts/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "contacts", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Contact",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Smith Updated\",\n  \"phone\": \"+9876543210\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/contacts/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "contacts", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Contact",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/contacts/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "contacts", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Deals",
+      "item": [
+        {
+          "name": "Create Deal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"New Deal\",\n  \"contact_id\": 1,\n  \"amount\": \"50000.00\",\n  \"currency\": \"USD\",\n  \"status\": \"new\",\n  \"stage\": \"qualification\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/deals/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "deals", ""]
+            }
+          }
+        },
+        {
+          "name": "List Deals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/deals/?page=1&page_size=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "deals", ""],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "page_size", "value": "20"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Deal",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/deals/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "deals", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Deal",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Deal Title\",\n  \"amount\": \"75000.00\",\n  \"stage\": \"negotiation\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/deals/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "deals", "1"]
+            }
+          }
+        },
+        {
+          "name": "Close Deal (Won)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/deals/1/close?won=true",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "deals", "1", "close"],
+              "query": [{"key": "won", "value": "true"}]
+            }
+          }
+        },
+        {
+          "name": "Delete Deal",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/deals/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "deals", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Create Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deal_id\": 1,\n  \"title\": \"Follow up call\",\n  \"description\": \"Call client to discuss proposal\",\n  \"due_date\": \"2025-12-31\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/tasks/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tasks", ""]
+            }
+          }
+        },
+        {
+          "name": "List Tasks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/tasks/?page=1&page_size=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tasks", ""],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "page_size", "value": "20"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Toggle Task Status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/tasks/1/toggle",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tasks", "1", "toggle"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activities",
+      "item": [
+        {
+          "name": "List Deal Activities",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/activities/deals/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "activities", "deals", "1"]
+            }
+          }
+        },
+        {
+          "name": "Add Comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Great progress on this deal!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/activities/deals/1/comments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "activities", "deals", "1", "comments"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Get Deals Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/analytics/summary",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "analytics", "summary"]
+            }
+          }
+        },
+        {
+          "name": "Get Sales Funnel",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/analytics/funnel",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "analytics", "funnel"]
+            }
+          }
+        },
+        {
+          "name": "Get User Performance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/analytics/user-performance",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "analytics", "user-performance"]
+            }
+          }
+        },
+        {
+          "name": "Get Complete Analytics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/analytics/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "analytics", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Members",
+      "item": [
+        {
+          "name": "List Members",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/members/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "members", ""]
+            }
+          }
+        },
+        {
+          "name": "Invite Member",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"member@example.com\",\n  \"role\": \"member\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/members/invite",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "members", "invite"]
+            }
+          }
+        },
+        {
+          "name": "Update Member Role",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"manager\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/members/2",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "members", "2"]
+            }
+          }
+        },
+        {
+          "name": "Remove Member",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {"key": "X-Organization-Id", "value": "{{organization_id}}"}
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/members/2",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "members", "2"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
